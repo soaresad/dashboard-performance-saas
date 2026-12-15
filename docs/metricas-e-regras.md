@@ -190,6 +190,24 @@ Mostra os principais indicadores do plano selecionado:
 
 ---
 
+## Exemplo numérico de interpretação
+
+Os valores abaixo são fictícios e servem apenas para ilustrar as fórmulas deste projeto, sem representar resultados da base original.
+
+Considere um período com 100 clientes ativos, 8 clientes cancelados, R$ 15.000 de MRR Ativo e 12 clientes ativos com pelo menos um ticket de bug crítico.
+
+| Indicador | Cálculo | Resultado |
+| --- | --- | ---: |
+| ARPU | R$ 15.000 / 100 | R$ 150 |
+| Taxa de Churn | 8 / 100 | 8% |
+| Base Impactada | 12 / 100 | 12% |
+
+Os 12 clientes impactados são contados uma única vez por cliente, independentemente do número de tickets. Já o churn utiliza a base ativa como denominador, conforme a definição adotada neste projeto; outras empresas podem utilizar a base no início do período.
+
+Esses indicadores respondem a perguntas diferentes: o ARPU resume a receita média, o churn indica cancelamentos e a Base Impactada dimensiona a incidência de bugs críticos. Não é possível concluir que os bugs causaram os cancelamentos apenas a partir desses totais.
+
+---
+
 ## Observação sobre os dados
 
 Os dados foram estruturados em um banco PostgreSQL no Supabase.
