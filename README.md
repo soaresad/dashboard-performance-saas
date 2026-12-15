@@ -198,6 +198,19 @@ Para abrir o projeto, basta baixar o arquivo `.pbix` e abrir no Power BI Desktop
 
 ---
 
+## Roteiro de análise
+
+Uma forma de explorar o dashboard é seguir esta sequência:
+
+1. Comece pelo MRR Ativo e pela Base Ativa para entender o tamanho da operação.
+2. Compare a evolução do MRR Ativo e do MRR Cancelado no eixo temporal. Selecione um ano para detalhar os meses.
+3. Use os tooltips por plano para comparar receita, ARPU, churn e CSAT em conjunto, em vez de avaliar apenas um indicador isolado.
+4. Consulte a Base Impactada e o ranking de risco para priorizar a investigação de clientes com bugs críticos ou baixa satisfação.
+
+**Limites de interpretação:** a taxa de churn segue o denominador definido neste projeto (clientes ativos). O score de risco é uma regra de priorização, não uma probabilidade de cancelamento. Clientes sem avaliação de CSAT não devem ser interpretados como clientes insatisfeitos. Consulte as [regras de cálculo](docs/metricas-e-regras.md) antes de comparar os indicadores com os de outra operação.
+
+---
+
 ## Aprendizados
 
 Durante o desenvolvimento, trabalhei principalmente com:
