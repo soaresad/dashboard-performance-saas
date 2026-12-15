@@ -137,6 +137,8 @@ Score de Risco = Pontuação por Bugs + Pontuação por CSAT
 
 Essa regra é simples de interpretar e foi pensada para apoiar a priorização operacional, não para prever churn de forma estatística.
 
+Veja também o [exemplo numérico do Score de Risco](#exemplo-numérico-do-score-de-risco), com a interpretação dos pontos e dos casos sem CSAT.
+
 ---
 
 ## Plano em destaque
@@ -187,6 +189,45 @@ Mostra os principais indicadores do plano selecionado:
 * participação na receita;
 * churn;
 * CSAT.
+
+---
+
+## Exemplos numéricos de interpretação
+
+### Indicadores de receita, churn e bugs críticos
+
+Os valores abaixo são fictícios e servem apenas para ilustrar as fórmulas deste projeto, sem representar resultados da base original.
+
+Considere um período com 100 clientes ativos, 8 clientes cancelados, R$ 15.000 de MRR Ativo e 12 clientes ativos com pelo menos um ticket de bug crítico.
+
+| Indicador | Cálculo | Resultado |
+| --- | --- | ---: |
+| ARPU | R$ 15.000 / 100 | R$ 150 |
+| Taxa de Churn | 8 / 100 | 8% |
+| Base Impactada | 12 / 100 | 12% |
+
+Os 12 clientes impactados são contados uma única vez por cliente, independentemente do número de tickets. Já o churn utiliza a base ativa como denominador, conforme a definição adotada neste projeto; outras empresas podem utilizar a base no início do período.
+
+Esses indicadores respondem a perguntas diferentes: o ARPU resume a receita média, o churn indica cancelamentos e a Base Impactada dimensiona a incidência de bugs críticos. Não é possível concluir que os bugs causaram os cancelamentos apenas a partir desses totais.
+
+
+### Exemplo numérico do Score de Risco
+
+Considere um cliente fictício com **18 tickets de bug crítico** e **CSAT médio de 3,2**:
+
+| Componente | Valor observado | Faixa aplicada | Pontos |
+| --- | ---: | --- | ---: |
+| Bugs críticos | 18 tickets | 11 a 25 tickets | 20 |
+| CSAT médio | 3,2 | 3,0 a 3,49 | 30 |
+| **Score de Risco** |  | **20 + 30** | **50** |
+
+O resultado é **50 pontos, classificado como risco médio** (faixa de 30 a 59). Isso indica prioridade intermediária para acompanhamento, de acordo com os critérios definidos no projeto. A pontuação é um indicador operacional: **não representa 50% de probabilidade de churn** e não comprova que os bugs causaram uma eventual insatisfação ou cancelamento.
+
+### Limite de interpretação quando não há CSAT
+
+A ausência de avaliação deve continuar sendo tratada como **CSAT não registrado**, e não como nota zero. Sem uma nota, não há base para calcular a parcela de pontos de CSAT nem para concluir que o cliente está satisfeito ou insatisfeito.
+
+Por exemplo, um cliente com 18 tickets de bug crítico e sem CSAT registrado tem evidência para a parcela de bugs (20 pontos), mas não tem informação para calcular a parcela de CSAT. Não se deve inventar uma nota, somar uma pontuação presumida nem apresentar uma classificação completa como se os dois fatores estivessem disponíveis. A regra documentada exclui do ranking o cliente que não tem bug crítico **e** não tem CSAT; para os demais casos sem CSAT, a interpretação deve deixar explícita a informação ausente e respeitar o comportamento da medida implementada no dashboard.
 
 ---
 
